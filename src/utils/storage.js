@@ -52,6 +52,22 @@ export function saveResults(results) {
   }
 }
 
+export function updateQuiz(quizId, updatedQuiz) {
+  try {
+    const quizzes = loadQuizzes()
+    const index = quizzes.findIndex(q => q.id === quizId)
+    if (index === -1) {
+      throw new Error('Quiz not found')
+    }
+    quizzes[index] = { ...quizzes[index], ...updatedQuiz, id: quizId }
+    saveQuizzes(quizzes)
+    return quizzes[index]
+  } catch (e) {
+    console.error('Failed to update quiz', e)
+    throw e
+  }
+}
+
 export function generateId(prefix = '') {
   return prefix + Math.random().toString(36).slice(2, 9)
 }

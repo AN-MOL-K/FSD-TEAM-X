@@ -7,10 +7,12 @@ export function migrateResultsWithUserInfo() {
         const results = loadResults()
         const users = loadUsers()
 
+        console.log('Migration check: Found', results.length, 'results and', users.length, 'users')
+
         let migrated = 0
         const enhancedResults = results.map(result => {
-            // Skip if result already has userName
-            if (result.userName) {
+            // Skip if result already has userName and it's not "Unknown Student"
+            if (result.userName && result.userName !== 'Unknown Student') {
                 return result
             }
 
@@ -19,6 +21,7 @@ export function migrateResultsWithUserInfo() {
                 const user = users.find(u => u.id === result.userId)
                 if (user) {
                     migrated++
+                    console.log(`Migrating result ${result.id} for user ${user.name}`)
                     return {
                         ...result,
                         userName: user.name,
@@ -29,6 +32,7 @@ export function migrateResultsWithUserInfo() {
 
             // If no userId or user found, mark as unknown
             migrated++
+            console.log(`Marking result ${result.id} as unknown student`)
             return {
                 ...result,
                 userName: 'Unknown Student',
@@ -39,7 +43,9 @@ export function migrateResultsWithUserInfo() {
         // Save enhanced results
         if (migrated > 0) {
             saveResults(enhancedResults)
-            console.log(`Migrated ${migrated} results with user information`)
+            console.log(`Successfully migrated ${migrated} results with user information`)
+        } else {
+            console.log('No results needed migration')
         }
 
         return { success: true, migrated }
@@ -53,8 +59,22 @@ export function migrateResultsWithUserInfo() {
 export function needsResultsMigration() {
     try {
         const results = loadResults()
-        return results.some(result => !result.userName)
+        // Check if any results are missing userName or have "Unknown Student" as userName
+        const needsMigration = results.some(result => 
+            !result.userName || 
+            result.userName === 'Unknown Student' ||
+            !result.userRole
+        )
+        console.log('Migration check:', needsMigration ? 'Migration needed' : 'No migration needed')
+        return needsMigration
     } catch (error) {
+        console.error('Error checking migration status:', error)
         return false
     }
+}
+
+// Function to force migration (useful for debugging)
+export function forceMigration() {
+    console.log('Forcing migration of all results...')
+    return migrateResultsWithUserInfo()
 }

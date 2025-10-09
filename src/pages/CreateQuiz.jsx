@@ -49,18 +49,18 @@ export default function CreateQuiz() {
   }
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       <h1 className="text-2xl font-bold text-primary">Create Quiz</h1>
-      {error && <div className="mt-3"><ErrorBox message={error} /></div>}
-      <div className="mt-3">
+      {error && <div className="mt-3 w-[60vw]"><ErrorBox message={error} /></div>}
+      <div className="mt-3 w-[60vw]">
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Quiz title" className="w-full border border-slate-600 bg-transparent rounded px-3 py-2 text-slate-100" />
       </div>
-      <div className="mt-4">
+      <div className="mt-4 w-[60vw]">
         <h3 className="font-semibold text-primary">Questions</h3>
         {questions.map((q, i) => (
           <QuestionForm key={i} question={q} index={i} onChange={updateQuestion} onRemove={removeQuestion} />
         ))}
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex gap-2 justify-center">
           <button onClick={addQuestion} className="px-3 py-1 border border-slate-600 rounded muted">Add Question</button>
           <button onClick={onSave} disabled={saving} className="px-3 py-1 bg-[color:var(--accent)] text-white rounded">{saving ? 'Saving...' : 'Save Quiz'}</button>
         </div>

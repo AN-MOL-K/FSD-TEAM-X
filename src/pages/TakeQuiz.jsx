@@ -70,9 +70,9 @@ export default function TakeQuiz() {
   }
 
   return (
-    <div>
+    <div className="flex flex-col items-center">
       <h2 className="text-xl font-semibold text-primary">{quiz.title}</h2>
-      <div className="mt-4 panel p-4 rounded shadow border border-slate-700">
+      <div className="mt-4 panel p-4 rounded shadow border border-slate-700 w-[60vw]">
         <p className="font-medium muted">Question {index + 1} of {quiz.questions.length}</p>
         <p className="mt-2 text-slate-100">{question.text}</p>
         <div className="mt-3 grid gap-2">

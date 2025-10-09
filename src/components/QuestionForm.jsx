@@ -12,7 +12,7 @@ export default function QuestionForm({ question, index, onChange, onRemove }) {
   }
 
   return (
-    <div className="panel border p-4 rounded mb-4 border-slate-700">
+    <div className="panel border p-4 rounded mb-4 border-slate-700 w-[60vw]">
       <div className="flex justify-between items-start">
         <h4 className="font-semibold text-primary">Question {index + 1}</h4>
         <button onClick={() => onRemove(index)} className="text-sm text-rose-400">Remove</button>

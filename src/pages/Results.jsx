@@ -18,11 +18,10 @@ export default function Results() {
   useEffect(() => {
     setResults(null)
 
-    // Check if migration is needed and run it
-    if (needsResultsMigration()) {
-      console.log('Running results migration...')
-      migrateResultsWithUserInfo()
-    }
+    // Always try to run migration (in case there are issues with detection)
+    console.log('Running results migration check...')
+    const migrationResult = migrateResultsWithUserInfo()
+    console.log('Migration result:', migrationResult)
 
     setTimeout(() => {
       const allResults = loadResults()
